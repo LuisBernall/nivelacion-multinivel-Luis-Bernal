@@ -1,19 +1,4 @@
-
-
-//Leer del ususario (scanner)
 import java.util.Scanner;
-
-Scanner sc = new Scanner (System.in);
-System.out.println("Nombre: ");
-String nom = sc.nextLine();
-System.out.println("Nivel: ");
-int niv = sc.nextInt();
-System.out.println(nom + "Nv. " + niv);
-
-//Conversiones de tipo
-int ataque = 15;
-double dano = (double) ataque * 1.5; //cast
-String msg = "Dano: " + dano; //auto
 
 public class PersonajeBase {
     // Atributos del personaje
@@ -23,18 +8,37 @@ public class PersonajeBase {
     double vidaMaxima = 80.00;
     boolean estaVivo = true;
     String clase = "Mago";
-    int Mana = 120;
-
+    int mana = 120;
 
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Leer del usuario
+        System.out.println("Nombre: ");
+        String nom = sc.nextLine();
+
+        System.out.println("Nivel: ");
+        int niv = sc.nextInt();
+
+        System.out.println(nom + " Nv. " + niv);
+
+        // Conversiones de tipo
+        int ataque = 15;
+        double dano = (double) ataque * 1.5; // cast
+        String msg = "Daño: " + dano; // conversión automática
+
+        System.out.println(msg);
+
+        // Crear objeto
         PersonajeBase p = new PersonajeBase();
         System.out.println(p.nombre);
         System.out.println(p.nivel);
         System.out.println(p.vida);
-        System.out.println(p.Mana);
-    }  
+        System.out.println(p.mana);
 
-};
+        sc.close();
+    }
+}
 
 
 
